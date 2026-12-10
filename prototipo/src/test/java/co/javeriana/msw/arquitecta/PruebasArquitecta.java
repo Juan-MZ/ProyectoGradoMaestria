@@ -271,6 +271,36 @@ public final class PruebasArquitecta {
         v.comprueba("la evidencia incluye la ruta del ciclo",
                 resultado.violaciones().get(0).evidencia().stream()
                         .anyMatch(e -> e.startsWith("Ruta del ciclo:")));
+
+        // Dos modulos que se usan mutuamente a traves de sus interfaces: no hay
+        // ciclo entre paquetes, pero si entre modulos.
+        GrafoDependencias modular = new GrafoDependencias();
+        modular.agregarArista("com.app.mod.ventas.impl", "com.app.mod.pagos.api", "ventas usa pagos");
+        modular.agregarArista("com.app.mod.pagos.impl", "com.app.mod.ventas.api", "pagos usa ventas");
+        modular.agregarArista("com.app.mod.ventas.impl", "com.app.mod.ventas.api");
+        modular.agregarArista("com.app.mod.pagos.impl", "com.app.mod.pagos.api");
+        v.igual("sin modulos declarados, el ciclo entre modulos no se ve",
+                0, new ReglaCiclos().evaluar(modular).incumplimientos());
+
+        ConfiguracionReglas conModulos = cargarSinIO("raiz=com.app\nmodulos=com.app.mod\n");
+        v.igual("un paquete se asigna a su modulo",
+                "com.app.mod.ventas", conModulos.moduloDe("com.app.mod.ventas.impl.interno"));
+        v.igual("un paquete fuera de la raiz de modulos no tiene modulo",
+                null, conModulos.moduloDe("com.app.comun"));
+        ResultadoRegla porModulo = new ReglaCiclos(Exenciones.NINGUNA, conModulos::moduloDe).evaluar(modular);
+        v.igual("con modulos declarados, cada modulo del ciclo incumple", 2, porModulo.incumplimientos());
+        v.igual("se verifican paquetes y modulos", 4 + 2, porModulo.verificaciones());
+        v.igual("el hallazgo ubica los modulos",
+                List.of("com.app.mod.pagos", "com.app.mod.ventas"),
+                porModulo.violaciones().get(0).ubicacion().stream().sorted().toList());
+        v.comprueba("la evidencia nombra los paquetes que originan cada arista",
+                porModulo.violaciones().get(0).evidencia().contains(
+                        "Paquetes: com.app.mod.ventas.impl -> com.app.mod.pagos.api"));
+        v.comprueba("la evidencia conserva las referencias entre clases",
+                porModulo.violaciones().get(0).evidencia().contains("pagos usa ventas"));
+        v.rechaza("una raiz de modulos fuera de la raiz de analisis se rechaza",
+                IllegalArgumentException.class,
+                () -> cargarSinIO("raiz=com.app\nmodulos=org.otro\n"));
     }
 
     private static void pruebasReglaConcentracion(Verificador v) {

@@ -73,7 +73,7 @@ arquitecta                         REM abre la aplicacion
 arquitecta C:\ruta\al\proyecto      REM la abre con ese proyecto (carpeta o .jar)
 arquitecta analizar <proyecto> [reglas] [opciones]   REM analisis por consola
 arquitecta compilar                REM compila nucleo, pruebas, arquitecta.jar y escenarios
-arquitecta pruebas                 REM bateria de pruebas (272 comprobaciones)
+arquitecta pruebas                 REM bateria de pruebas (281 comprobaciones)
 arquitecta experimento             REM experimento completo; evidencia en resultados\
 arquitecta figuras                 REM regenera los grafos y capturas de la monografia
 arquitecta aplicaciones            REM clona y compila las 3 aplicaciones en capas de la validacion
@@ -338,6 +338,23 @@ subárbol; un papel arquitectónico, en cambio, lo desempeña un paquete concret
 propagarlo hacia abajo eximiría al sistema entero cada vez que el núcleo
 compartido resultara ser la raíz, que es el caso más frecuente.
 
+### Módulos
+
+En un monolito modular, dos módulos pueden usarse mutuamente a través de sus
+interfaces sin que haya ningún ciclo entre paquetes: cada dependencia va de una
+implementación a una interfaz. Para verlo, el catálogo puede declarar la raíz de
+los módulos:
+
+```properties
+modulos=com.app.modules
+```
+
+Cada subpaquete directo de esa raíz es un módulo (`com.app.modules.ventas`), y
+todo lo que cuelga de él le pertenece. La regla de ciclos agrupa entonces el
+grafo por módulo y reporta también los ciclos entre módulos, con los paquetes
+y las referencias entre clases que forman cada arista. Sin esta propiedad, el
+análisis es idéntico al de siempre.
+
 ### Tendencia
 
 El valor absoluto de la CR padece un efecto de dilución: al ser una proporción,
@@ -512,7 +529,7 @@ procesarse además con Graphviz si se prefiere.
 
 ## Pruebas
 
-`arquitecta pruebas` ejecuta 272 comprobaciones sobre el grafo, el algoritmo de Tarjan, la
+`arquitecta pruebas` ejecuta 281 comprobaciones sobre el grafo, el algoritmo de Tarjan, la
 carga de configuración, las tres reglas, el motor, las exenciones, los cinco
 escenarios, los exportadores, la disposición gráfica, la comparación entre
 corridas, el servicio de análisis (reconocimiento de proyectos Maven y Gradle,

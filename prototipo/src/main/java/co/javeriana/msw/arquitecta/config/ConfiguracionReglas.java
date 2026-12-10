@@ -28,6 +28,7 @@ public record ConfiguracionReglas(
         Map<String, Set<String>> permitidos,
         List<String> exclusiones,
         List<String> compartidos,
+        List<String> modulos,
         int umbralConcentracion,
         double umbralAceptable,
         double umbralObservacion,
@@ -45,6 +46,30 @@ public record ConfiguracionReglas(
         permitidos = Map.copyOf(permitidos);
         exclusiones = List.copyOf(exclusiones);
         compartidos = List.copyOf(compartidos);
+        modulos = List.copyOf(modulos);
+    }
+
+    /**
+     * Módulo al que pertenece un paquete, o {@code null} si no cuelga de ninguna
+     * de las raíces de módulos declaradas.
+     *
+     * <p>Cada subpaquete directo de una raíz de módulos es un módulo, y todo lo
+     * que cuelga de él le pertenece. Así, con la raíz {@code com.app.modules}, el
+     * paquete {@code com.app.modules.ventas.service.impl} pertenece al módulo
+     * {@code com.app.modules.ventas}.</p>
+     */
+    public String moduloDe(String paquete) {
+        if (paquete == null) {
+            return null;
+        }
+        for (String raizModulos : modulos) {
+            if (paquete.startsWith(raizModulos + ".")) {
+                String resto = paquete.substring(raizModulos.length() + 1);
+                int punto = resto.indexOf('.');
+                return raizModulos + "." + (punto < 0 ? resto : resto.substring(0, punto));
+            }
+        }
+        return null;
     }
 
     /**

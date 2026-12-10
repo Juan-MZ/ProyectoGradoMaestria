@@ -113,7 +113,7 @@ public final class Analisis {
         Exenciones compartidos = new Exenciones(config.compartidos());
         return List.of(
                 new ReglaIntegridadCapas(config),
-                new ReglaCiclos(compartidos),
+                new ReglaCiclos(compartidos, config::moduloDe),
                 new ReglaConcentracion(config.umbralConcentracion(), compartidos));
     }
 

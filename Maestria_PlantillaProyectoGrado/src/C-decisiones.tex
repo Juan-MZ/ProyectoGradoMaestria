@@ -1,9 +1,9 @@
 \label{anexo:decisiones}
 
-Las decisiones con consecuencias conceptuales ---las que cambian el artefacto, el método de evaluación o la forma de interpretar los resultados--- se registraron como \textit{Architecture Decision Records} en la carpeta \texttt{decisiones/} del repositorio, siguiendo la práctica de documentar explícitamente las decisiones arquitectónicas y su razón de ser \citep{TyreeAkerman2005, ADR}. Cada registro recoge el contexto que motivó la decisión, la decisión adoptada, las alternativas descartadas, sus consecuencias y su respaldo bibliográfico o empírico. Las decisiones anteriores a la creación de la carpeta se registraron de forma retrospectiva y se fechan con el cambio correspondiente del historial de versiones. Este anexo resume el registro; el texto completo de cada decisión está en el repositorio.
+Las decisiones con consecuencias conceptuales, es decir, las que cambian el artefacto, el método de evaluación o la forma de interpretar los resultados, se registraron como \textit{Architecture Decision Records} en la carpeta \texttt{decisiones/} del repositorio, siguiendo la práctica de documentar las decisiones arquitectónicas y sus razones \citep{TyreeAkerman2005, ADR}. Cada registro incluye el contexto que motivó la decisión, la decisión adoptada, las alternativas descartadas, sus consecuencias y su respaldo bibliográfico o empírico. Las decisiones anteriores a la creación de la carpeta se registraron de forma retrospectiva y se fechan con el cambio correspondiente del historial de versiones. Este anexo resume el registro; el texto completo de cada decisión está en el repositorio.
 
 \section{Desviaciones respecto del anteproyecto}
-El anteproyecto aprobado no se modificó. La tabla~\ref{tab:desviaciones} reúne las decisiones que se apartan de su letra y remite a la sección del documento que las justifica.
+El anteproyecto aprobado no se modificó. La tabla~\ref{tab:desviaciones} reúne las decisiones que se apartan de lo que dice textualmente y remite a la sección del documento que justifica cada una.
 
 \begin{table}[H]
 \centering
@@ -27,8 +27,8 @@ Se analiza el código compilado, derivado fiel del fuente, con puntos ciegos dec
 ADR-0003, 0019 \\
 \midrule
 Un único sistema en el estudio de caso &
-Se mantiene para OBJ4; se añaden validaciones complementarias en siete sistemas reales y treinta y cinco versiones publicadas (secciones~\ref{sec:sistemas} y~\ref{sec:evolucion}). &
-ADR-0016 a 0018 \\
+Se mantiene para OBJ4; se añaden validaciones complementarias en siete sistemas reales y treinta y cinco versiones publicadas, y un estudio de caso sobre un sistema industrial con su experto (secciones~\ref{sec:sistemas}, \ref{sec:evolucion} y~\ref{sec:estudiocaso}). &
+ADR-0016 a 0018, 0027 \\
 \midrule
 Umbral de concentración fijado en el catálogo &
 Se sustituye el juicio por un procedimiento estadístico de percentiles, frente al que la clasificación es robusta (sección~\ref{sec:umbral}). &
@@ -81,7 +81,8 @@ ADR-0014, 0015 \\
 0024 & Contraste explícito de la hipótesis y evaluación de utilidad con usuarios. \\
 0025 & Reemplazar la literatura gris por fuentes arbitradas en las afirmaciones centrales. \\
 0026 & Registro honesto del cronograma y de las revisiones con el director. \\
-0027 & Estudio de caso sobre un sistema real, contrastado con el juicio de un experto (propuesta). \\
+0027 & Estudio de caso sobre un sistema real, contrastado con el juicio de un experto. \\
+0028 & Ciclos entre módulos y evidencia de utilidad sin evaluadores externos. \\
 \bottomrule
 \end{tabularx}
 \end{table}

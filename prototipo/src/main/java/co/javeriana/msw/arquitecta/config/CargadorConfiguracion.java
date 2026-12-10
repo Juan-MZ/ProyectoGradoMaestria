@@ -80,6 +80,8 @@ public final class CargadorConfiguracion {
         List<String> compartidos = lista(props.getProperty("rol.compartido", ""));
         validarExenciones(raiz, exclusiones, "excluir");
         validarExenciones(raiz, compartidos, "rol.compartido");
+        List<String> modulos = lista(props.getProperty("modulos", ""));
+        validarExenciones(raiz, modulos, "modulos");
         for (String compartido : compartidos) {
             if (exclusiones.contains(compartido)) {
                 throw new IllegalArgumentException("El paquete '" + compartido
@@ -95,6 +97,7 @@ public final class CargadorConfiguracion {
                 permitidos,
                 exclusiones,
                 compartidos,
+                modulos,
                 entero(props, "umbral.concentracion", UMBRAL_CONCENTRACION_POR_DEFECTO),
                 decimal(props, "umbral.cr.aceptable", UMBRAL_ACEPTABLE_POR_DEFECTO),
                 decimal(props, "umbral.cr.observacion", UMBRAL_OBSERVACION_POR_DEFECTO),

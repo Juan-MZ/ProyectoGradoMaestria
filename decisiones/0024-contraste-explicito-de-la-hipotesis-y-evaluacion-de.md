@@ -34,6 +34,10 @@ hacerlo (cuestionario breve tras la lectura de un reporte).
   evaluada».
 - Si el autor consigue evaluadores antes de la sustentación, la sección y esta
   ADR se actualizan.
+- Actualización (2026-12-01): ADR-0028 añade evidencia sin evaluadores externos
+  (un uso real del reporte en el estudio de caso y la historia de los
+  mantenedores en dos bibliotecas). El componente (iii) pasa a «confirmado en
+  un caso real, sin evaluación de terceros».
 
 ## Respaldo
 

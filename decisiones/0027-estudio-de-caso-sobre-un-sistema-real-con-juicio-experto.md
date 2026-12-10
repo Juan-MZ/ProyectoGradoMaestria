@@ -1,6 +1,6 @@
 # ADR-0027. Estudio de caso sobre un sistema real, contrastado con el juicio de un experto
 
-- **Estado:** Propuesta (pendiente de ejecución)
+- **Estado:** Ejecutada (2026-11-12)
 - **Fecha:** 2026-10-23
 - **Relacionadas:** ADR-0016, ADR-0017, ADR-0024, ADR-0026
 
@@ -82,3 +82,24 @@ Si no hay autorización, se documenta como impedimento y se usa la alternativa.
   caso en ingeniería de software.
 - Murphy et al. (2001): contraste entre el modelo previsto por el ingeniero y el
   extraído del código.
+
+## Ejecución (2026-11-12)
+
+- **Sistema:** sistema contable y tributario de una pyme de servicios; monolito
+  modular Spring Boot, 24 módulos, 782 clases, 200 paquetes. La autorizó por
+  escrito el representante legal, que también es el autor.
+- **Desvío del protocolo:** el proyecto compila a Java 25 y ArchUnit 1.3.0 lee
+  hasta 23. Se analizó una copia compilada con `--release 23` (mismas 782
+  clases), sin modificar el proyecto ni el prototipo.
+- **Desvío de la clasificación:** el experto clasificó el ciclo; los demás
+  hallazgos se clasificaron contra la documentación de arquitectura del
+  sistema, anterior al estudio, con su aceptación. Se declara como amenaza.
+- **Resultado:** CR 96,43 % (aceptable por CR), estado No conforme por un ciclo
+  crítico `security ↔ config` que el experto considera deliberado. 25 hallazgos
+  de concentración, todos falsos positivos de calibración. Capas: 357/357,
+  coherente con el test ArchUnit del proyecto (4/4). La herramienta omitió un
+  ciclo entre módulos que es deriva, porque entre paquetes no es un ciclo.
+- **Consecuencias para la herramienta:** umbral de concentración por capa y
+  agrupación por módulo antes de FF2, ambos como trabajo futuro.
+- Monografía: sección «Estudio de caso sobre un sistema real» (cap. 4). El
+  material de trabajo es privado y no se versiona.
